@@ -117,43 +117,43 @@ div {
 }
 
 .layer2 {
-    background-image: url('/Images/SVG/layer2.svg');
+    background-image: url('./Images/SVG/layer2.svg');
     color: #252424;
 }
 
 .layer3 {
-    background-image: url('/Images/SVG/layer3.svg');
+    background-image: url('./Images/SVG/layer3.svg');
     color: #252424;
 }
 
 .layer4 {
-    background-image: url('/Images/SVG/layer4.svg');
+    background-image: url('./Images/SVG/layer4.svg');
     color: #252424;
 }
 
 .layer5 {
-    background-image: url('/Images/SVG/layer5.svg');
+    background-image: url('./Images/SVG/layer5.svg');
     color: #252424;
 }
 
 .layer6 {
-    background-image: url('/Images/SVG/layer6.svg');
+    background-image: url('./Images/SVG/layer6.svg');
 }
 
 .layer7 {
-    background-image: url('/Images/SVG/layer7.svg');
+    background-image: url('./Images/SVG/layer7.svg');
 }
 
 .layer8 {
-    background-image: url('/Images/SVG/layer8.svg');
+    background-image: url('./Images/SVG/layer8.svg');
 }
 
 .layer9 {
-    background-image: url('/Images/SVG/layer9.svg');
+    background-image: url('./Images/SVG/layer9.svg');
 }
 
 .layer10 {
-    background-image: url('/Images/SVG/layer10.svg');
+    background-image: url('./Images/SVG/layer10.svg');
 }
 
 .flip {
@@ -163,4 +163,248 @@ div {
 .blob-motion {
     position: absolute;
     transform: translateY(-20%);
+}
+
+.work-history {
+    min-height: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.work-history h2 {
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.spacer-tight {
+    aspect-ratio: 960 / 170;
+}
+
+.job-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.job-bubble {
+    --mx: 50%;
+    --my: 50%;
+    --glow-opacity: 0;
+    position: relative;
+    padding: 24px 32px;
+    border-radius: 28px;
+    overflow: hidden;
+
+    /* Base full-opacity outer edge */
+    border: 2px solid #dd3f31;
+
+    /* Cursor spotlight + transparent center fading to tinted perimeter */
+    background:
+        radial-gradient(
+            260px circle at var(--mx) var(--my),
+            rgba(255, 120, 102, calc(0.28 * var(--glow-opacity))),
+            rgba(221, 63, 49, 0) 70%
+        ),
+        radial-gradient(
+            ellipse at center,
+            rgba(221, 63, 49, 0) 35%,
+            rgba(221, 63, 49, 0.14) 75%,
+            rgba(221, 63, 49, 0.35) 100%
+        );
+
+    box-shadow:
+        inset 0 0 24px rgba(221, 63, 49, 0.35),
+        0 8px 24px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Cursor-tracking bright edge highlight restricted strictly to the 2px border ring */
+.job-bubble::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    pointer-events: none;
+
+    background: radial-gradient(
+        180px circle at var(--mx) var(--my),
+        #ff9a8b,
+        #dd3f31 45%,
+        transparent 75%
+    );
+
+    opacity: var(--glow-opacity);
+    transition: opacity 0.15s ease;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
+
+.job-bubble:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        inset 0 0 32px rgba(221, 63, 49, 0.5),
+        0 12px 28px rgba(221, 63, 49, 0.22);
+}
+
+.job-bubble h3,
+.job-bubble p {
+    position: relative;
+    z-index: 1;
+}
+
+.job-bubble h3 {
+    margin: 0 0 12px 0;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff 0%, #ffb3a7 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(221, 63, 49, 0.35);
+}
+
+.job-bubble p {
+    margin: 0;
+    line-height: 1.5;
+    color: #e0e0e0;
+}
+
+.portrait-bubble {
+    --mx: 50%;
+    --my: 50%;
+    --glow-opacity: 0;
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 4 / 5;
+    margin-top: 28px;
+    border-radius: 28px;
+    overflow: hidden;
+
+    /* Solid crisp white outer edge */
+    border: 2px solid #ffffff;
+
+    /* Subtle white vignette around the edges while keeping center open */
+    box-shadow:
+        inset 0 0 36px rgba(255, 255, 255, 0.35),
+        0 12px 30px rgba(0, 0, 0, 0.28);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* White vignette overlay sitting above the photo so corners/edges softly brighten */
+.portrait-bubble::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+
+    background:
+        radial-gradient(
+            240px circle at var(--mx) var(--my),
+            rgba(255, 255, 255, calc(0.24 * var(--glow-opacity))),
+            rgba(255, 255, 255, 0) 70%
+        ),
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 255, 255, 0) 45%,
+            rgba(255, 255, 255, 0.14) 80%,
+            rgba(255, 255, 255, 0.32) 100%
+        );
+}
+
+/* Cursor-tracking white border highlight restricted strictly to the 2px border ring */
+.portrait-bubble::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    pointer-events: none;
+    z-index: 3;
+
+    background: radial-gradient(
+        180px circle at var(--mx) var(--my),
+        #ffffff,
+        rgba(255, 255, 255, 0.65) 45%,
+        transparent 75%
+    );
+
+    opacity: var(--glow-opacity);
+    transition: opacity 0.15s ease;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
+
+.portrait-bubble img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    position: relative;
+    z-index: 1;
+}
+
+.portrait-bubble:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        inset 0 0 44px rgba(255, 255, 255, 0.48),
+        0 16px 34px rgba(0, 0, 0, 0.35);
+}
+
+.contact {
+    min-height: 80px;
+    padding: 20px 20vw;
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+    background: #191818;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contact h3,
+.contact p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.contact h3 {
+    color: #a0a0a0;
+    font-weight: 600;
+}
+
+.contact a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contact a:hover {
+    color: #dd3f31;
 }
