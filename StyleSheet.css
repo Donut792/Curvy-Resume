@@ -1,3 +1,28 @@
+html,
+body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    section,
+    .contact {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .job-bubble {
+        padding: 18px 20px;
+        border-radius: 22px;
+    }
+
+    .contact {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+}
+
 body {
     margin: 0;
     font-family: 'Prompt', sans-serif;
@@ -45,6 +70,7 @@ div {
     height: 225px;
     width: 100%;
     bottom: 0;
+    overflow: hidden;
 }
 
 .curve::before {
