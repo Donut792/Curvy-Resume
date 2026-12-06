@@ -9,9 +9,7 @@
     <link rel="stylesheet" href="./StyleSheet.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
-    <!-- <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap" rel="stylesheet"> -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/kute.js@2.2.4/dist/kute.min.js"></script>
     <script src="./app.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -51,7 +49,7 @@
         <h2>Skills &amp; Experience</h2>
 
         <div class="skill-grid">
-            <div class="skill-bubble">
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>Framework Security</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
@@ -63,10 +61,14 @@
                         <span class="badge-label">Guards</span>
                     </div>
                 </div>
-                <p>My strongest technical area—locking down endpoints, validating inputs server-side, preventing exploits, and structuring safe permission boundaries.</p>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>My strongest technical area—locking down endpoints, validating inputs server-side, preventing exploits, and structuring safe permission boundaries.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="skill-bubble">
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>Godot Game Dev</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
@@ -82,10 +84,14 @@
                         <span class="badge-label">Supabase</span>
                     </div>
                 </div>
-                <p>Building 3D action RPGs and multiplayer prototypes in Godot with custom shaders, UI systems, and backend integration.</p>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Building 3D action RPGs and multiplayer prototypes in Godot with custom shaders, UI systems, and backend integration.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="skill-bubble">
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>Roblox Game Development</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
@@ -97,10 +103,14 @@
                         <span class="badge-label">Luau</span>
                     </div>
                 </div>
-                <p>Years of Roblox game creation covering gameplay systems, server-authoritative logic, and interactive mechanics.</p>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Years of Roblox game creation covering gameplay systems, server-authoritative logic, and interactive mechanics.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="skill-bubble">
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>Middleware &amp; Backend</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
@@ -116,10 +126,14 @@
                         <span class="badge-label">Supabase</span>
                     </div>
                 </div>
-                <p>Building API middleware, request routing, and clean service layers connecting frontends and apps to databases.</p>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Building API middleware, request routing, and clean service layers connecting frontends and apps to databases.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="skill-bubble">
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>Database Management</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
@@ -131,10 +145,14 @@
                         <span class="badge-label">Supabase</span>
                     </div>
                 </div>
-                <p>Designing tables, relationships, queries, and access policies to keep application data organized and consistent.</p>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Designing tables, relationships, queries, and access policies to keep application data organized and consistent.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="skill-bubble">
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>Web Development</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
@@ -158,10 +176,14 @@
                         <span class="badge-label">Tailwind</span>
                     </div>
                 </div>
-                <p>Responsive layouts, interactive UI components, and fast reactive frontends built with SolidJS and Tailwind CSS.</p>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Responsive layouts, interactive UI components, and fast reactive frontends built with SolidJS and Tailwind CSS.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="skill-bubble">
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>Desktop Apps (pywebview)</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
@@ -177,10 +199,14 @@
                         <span class="badge-label">Tailwind</span>
                     </div>
                 </div>
-                <p>Packaging SolidJS and Tailwind interfaces inside Python pywebview desktop apps with native system hooks.</p>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Packaging SolidJS and Tailwind interfaces inside Python pywebview desktop apps with native system hooks.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="skill-bubble">
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>Music Production, Mixing &amp; Writing</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
@@ -196,10 +222,14 @@
                         <span class="badge-label">Mixing</span>
                     </div>
                 </div>
-                <p>Writing songs from scratch, producing beats, and mixing tracks through to finished releases.</p>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Writing songs from scratch, producing beats, and mixing tracks through to finished releases.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="skill-bubble">
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>Early VR Tinkering (Unreal &amp; Unity)</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
@@ -211,10 +241,14 @@
                         <span class="badge-label">Unity</span>
                     </div>
                 </div>
-                <p>Experimented with Unreal and Unity back in 2019—getting VR working manually before ready-made starter templates existed.</p>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Experimented with Unreal and Unity back in 2019—getting VR working manually before ready-made starter templates existed.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="skill-bubble">
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>3D Printing &amp; Blender</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
@@ -226,7 +260,11 @@
                         <span class="badge-label">Blender</span>
                     </div>
                 </div>
-                <p>Hands-on 3D printing workflows and actively picking up Blender this week for modeling and asset work.</p>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Hands-on 3D printing workflows and actively picking up Blender this week for modeling and asset work.</p>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -424,10 +462,16 @@
 
                 <div class="journey-bubble">
                     <span class="journey-tag">Right Now • Godot, FastAPI &amp; Blender</span>
-                    <h3>Production Apps, S.T.A.Y &amp; 3D Modeling</h3>
+                    <h3>Production Apps, Sap That Awakens Yggdrasil &amp; 3D Modeling</h3>
                     <p>
-                        Building cross-platform apps and games in Godot—including a workforce &amp; dispatch app backed by FastAPI alongside a web version for Cole Entertainment Services, developing <strong>S.T.A.Y</strong> across two separate games, and diving into Blender this week.
+                        Building cross-platform apps and games in Godot—including a workforce &amp; dispatch app backed by FastAPI alongside a web version for Cole Entertainment Services, developing <strong>Sap That Awakens Yggdrasil (S.T.A.Y)</strong> across two separate games, and diving into Blender this week.
                     </p>
+                    <div class="journey-video-slot">
+                        <video controls preload="metadata" playsinline poster="./Images/stay-placeholder-poster.jpg">
+                            <source src="./Videos/stay-preview-placeholder.mp4" type="video/mp4">
+                            Your browser does not support HTML5 video.
+                        </video>
+                    </div>
                 </div>
             </div>
         </section>

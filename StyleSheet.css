@@ -51,6 +51,7 @@ div {
 
 .red {
     background: #dd3f31;
+    margin-top: -1px;
 }
 
 .orange {
@@ -62,7 +63,7 @@ div {
 }
 
 .blue {
-    background: #3c31dd;
+    background: #372DCB;
     padding-bottom: 140px;
 }
 
@@ -129,6 +130,9 @@ div {
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
+    display: block;
+    margin: 0;
+    border: 0;
 }
 
 .layer1 {
@@ -770,6 +774,7 @@ div {
     font-size: 2.3rem;
     margin: 0 0 12px 0;
     text-align: center;
+    color: #d6d6d6;
 }
 
 .journey-intro {
@@ -1050,4 +1055,78 @@ div {
 .parallax-showcase .dev-journey {
     position: relative;
     z-index: 1;
+}
+
+.skill-grid {
+    align-items: start;
+}
+
+.skill-bubble {
+    cursor: pointer;
+    user-select: none;
+    padding: 16px 20px;
+}
+
+.skill-bubble .skill-badges {
+    margin-bottom: 0;
+    padding-bottom: 4px;
+    border-bottom-color: transparent;
+    transition: border-bottom-color 0.22s ease, padding-bottom 0.22s ease, margin-bottom 0.22s ease;
+}
+
+.skill-bubble.is-open .skill-badges {
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    border-bottom-color: rgba(255, 138, 216, 0.35);
+}
+
+.skill-bubble .skill-collapse {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: 0;
+    transition:
+        grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        margin-top 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skill-bubble.is-open .skill-collapse {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 2px;
+}
+
+.skill-collapse-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.skill-collapse-inner p {
+    margin: 0;
+    padding-top: 4px;
+    line-height: 1.5;
+}
+
+.skill-bubble.is-open .skill-collapse-inner {
+    user-select: text;
+}
+.journey-video-slot {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(155, 184, 255, 0.32);
+    background: rgba(10, 10, 15, 0.85);
+}
+
+.journey-video-slot video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #0b0b10;
 }

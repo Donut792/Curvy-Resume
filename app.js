@@ -14,7 +14,24 @@
     const workBackdrop = workSection?.querySelector('.work-parallax-backdrop');
     const showcase = document.querySelector('.parallax-showcase');
     const backdrop = showcase?.querySelector('.parallax-backdrop');
+    // Collapsible descriptions inside skill bubbles (container resizes automatically)
+    const skillBubbles = document.querySelectorAll('.skill-bubble');
+    skillBubbles.forEach((bubble) => {
+        const toggleDropdown = () => {
+            const willOpen = !bubble.classList.contains('is-open');
+            bubble.classList.toggle('is-open', willOpen);
+            bubble.setAttribute('aria-expanded', String(willOpen));
+        };
 
+        bubble.addEventListener('click', toggleDropdown);
+        bubble.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleDropdown();
+            }
+        });
+    });
+    
     if (foundLayer || (workSection && workBackdrop) || (showcase && backdrop)) {
         let scrollRaf = null;
         const PARALLAX_SPEED = 0.22;
