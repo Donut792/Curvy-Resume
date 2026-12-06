@@ -1,5 +1,5 @@
 (() => {
-    const bubbles = document.querySelectorAll('.job-bubble, .portrait-bubble');
+    const bubbles = document.querySelectorAll('.job-bubble, .portrait-bubble, .skill-bubble');
     if (!bubbles.length) return;
 
     const PROXIMITY_RADIUS = 140; // px outside card where border starts waking up
@@ -46,5 +46,17 @@
             rafId = null;
         }
         bubbles.forEach((bubble) => bubble.style.setProperty('--glow-opacity', '0'));
+    });
+
+    // Vertical health-bar proficiency levels (clamped 0-100)
+    const bars = document.querySelectorAll('.health-bar-col[data-level]');
+    bars.forEach((bar) => {
+        const raw = Number(bar.getAttribute('data-level'));
+        const clamped = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 0;
+        bar.style.setProperty('--fill', `${clamped}%`);
+        const valueEl = bar.querySelector('.health-value');
+        if (valueEl) {
+            valueEl.textContent = String(clamped);
+        }
     });
 })();

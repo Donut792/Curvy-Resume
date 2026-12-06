@@ -434,3 +434,225 @@ div {
 .contact a:hover {
     color: #dd3f31;
 }
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 960px;
+}
+
+.skill-bubble {
+    --mx: 50%;
+    --my: 50%;
+    --glow-opacity: 0;
+    position: relative;
+    padding: 22px 24px;
+    border-radius: 26px;
+    overflow: hidden;
+
+    border: 2px solid #92236b;
+
+    background:
+        radial-gradient(
+            240px circle at var(--mx) var(--my),
+            rgba(214, 78, 168, calc(0.32 * var(--glow-opacity))),
+            rgba(146, 35, 107, 0) 70%
+        ),
+        radial-gradient(
+            ellipse at center,
+            rgba(146, 35, 107, 0) 35%,
+            rgba(146, 35, 107, 0.16) 75%,
+            rgba(146, 35, 107, 0.38) 100%
+        );
+
+    box-shadow:
+        inset 0 0 24px rgba(146, 35, 107, 0.38),
+        0 8px 24px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-bubble::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    pointer-events: none;
+
+    background: radial-gradient(
+        180px circle at var(--mx) var(--my),
+        #ff8ad8,
+        #92236b 45%,
+        transparent 75%
+    );
+
+    opacity: var(--glow-opacity);
+    transition: opacity 0.15s ease;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
+
+.skill-bubble:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        inset 0 0 32px rgba(146, 35, 107, 0.55),
+        0 12px 28px rgba(146, 35, 107, 0.25);
+}
+
+.skill-bubble h3,
+.skill-bubble .skill-badges,
+.skill-bubble p {
+    position: relative;
+    z-index: 1;
+}
+
+.skill-bubble h3 {
+    margin: 0 0 10px 0;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+/* Left-to-right badge row under title, above separator */
+/* Stacked badge: icon on top, label directly underneath */
+.skill-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 138, 216, 0.35);
+}
+
+.badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 44px;
+}
+
+.badge-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+}
+
+.badge-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #ffe6f7;
+    text-align: center;
+}
+
+/* Vertical health-bar graph */
+.bars-heading {
+    margin: 44px 0 18px 0;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.health-graph {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    width: 100%;
+    max-width: 960px;
+}
+
+.health-bar-col {
+    --fill: 0%;
+    --bar-color: #ff79c6;
+    --bar-glow: rgba(255, 121, 198, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 68px;
+}
+
+.health-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.health-track {
+    position: relative;
+    width: 28px;
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(15, 15, 16, 0.55);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45);
+}
+
+.health-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--fill);
+    background: var(--bar-color);
+    box-shadow: 0 0 14px var(--bar-glow);
+    transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.health-label {
+    font-size: 0.76rem;
+    text-align: center;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+/* Work History color scheme (#dd3f31 / #cd5f5f) */
+.bars-heading--work {
+    margin-top: 32px;
+    color: #ffb3a7;
+}
+
+.health-graph--work .health-track {
+    border-color: rgba(221, 63, 49, 0.55);
+    background: rgba(25, 14, 14, 0.65);
+}
+
+@media (max-width: 600px) {
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .health-graph {
+        gap: 12px;
+    }
+
+    .health-bar-col {
+        width: 54px;
+    }
+
+    .health-track {
+        width: 22px;
+        height: 140px;
+    }
+}
