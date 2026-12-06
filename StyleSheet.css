@@ -1130,3 +1130,119 @@ div {
     object-fit: cover;
     background: #0b0b10;
 }
+
+.music-spotlight h2 {
+    margin: 0 0 12px 0;
+    font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+    text-align: center;
+    color: #ffffff;
+}
+
+.music-bio {
+    max-width: 720px;
+    margin: 0 0 28px 0;
+    text-align: center;
+    line-height: 1.6;
+    color: #fff2f2;
+}
+
+.music-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    max-width: 720px;
+    margin-bottom: 24px;
+}
+
+.audio-player-bubble {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 22px;
+    border-radius: 26px;
+    background: rgba(25, 16, 16, 0.72);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+        inset 0 0 20px rgba(255, 255, 255, 0.12),
+        0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.track-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #ffd6d6;
+}
+
+.audio-player-bubble audio {
+    width: 100%;
+    height: 38px;
+    border-radius: 999px;
+}
+
+.download-bubble {
+    --mx: 50%;
+    --my: 50%;
+    --glow-opacity: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 18px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    border: 2px solid #ffffff;
+    background:
+        radial-gradient(
+            140px circle at var(--mx) var(--my),
+            rgba(255, 255, 255, calc(0.32 * var(--glow-opacity))),
+            rgba(255, 255, 255, 0) 75%
+        ),
+        rgba(25, 16, 16, 0.78);
+    box-shadow:
+        inset 0 0 18px rgba(255, 255, 255, 0.2),
+        0 10px 24px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.download-bubble:hover {
+    transform: translateY(-3px);
+    background-color: rgba(40, 22, 22, 0.92);
+    box-shadow:
+        inset 0 0 26px rgba(255, 255, 255, 0.35),
+        0 14px 28px rgba(0, 0, 0, 0.38);
+}
+
+.download-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+@media (max-width: 600px) {
+    .music-controls-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .audio-player-bubble {
+        flex: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .download-bubble {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

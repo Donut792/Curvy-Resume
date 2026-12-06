@@ -1,5 +1,5 @@
 (() => {
-    const bubbles = document.querySelectorAll('.job-bubble, .portrait-bubble, .skill-bubble, .journey-bubble');
+    const bubbles = document.querySelectorAll('.job-bubble, .portrait-bubble, .skill-bubble, .journey-bubble, .download-bubble');
     if (!bubbles.length) return;
 
     const PROXIMITY_RADIUS = 140; // px outside card where border starts waking up
@@ -16,6 +16,70 @@
     const backdrop = showcase?.querySelector('.parallax-backdrop');
     // Collapsible descriptions inside skill bubbles (container resizes automatically)
     const skillBubbles = document.querySelectorAll('.skill-bubble');
+    const redSection = document.querySelector('section.red');
+    const skillGrid = redSection?.querySelector('.skill-grid');
+
+    if (redSection && skillGrid && skillBubbles.length) {
+        let heightRaf = null;
+        let currentHeight = null;
+        let targetHeight = null;
+
+        const stepRedHeight = () => {
+            if (currentHeight === null || targetHeight === null) {
+                heightRaf = null;
+                return;
+            }
+
+            currentHeight += (targetHeight - currentHeight) * 0.2;
+
+            if (Math.abs(targetHeight - currentHeight) < 0.5) {
+                currentHeight = null;
+                targetHeight = null;
+                redSection.style.minHeight = '';
+                heightRaf = null;
+                return;
+            }
+
+            redSection.style.minHeight = `${currentHeight.toFixed(1)}px`;
+            heightRaf = requestAnimationFrame(stepRedHeight);
+        };
+
+        const scheduleRedHeight = () => {
+            const startHeight = currentHeight ?? redSection.getBoundingClientRect().height;
+            // Temporarily clear minHeight to read true natural layout height after state toggle
+            const prevMin = redSection.style.minHeight;
+            redSection.style.minHeight = '';
+            const naturalHeight = redSection.getBoundingClientRect().height;
+            redSection.style.minHeight = prevMin;
+
+            currentHeight = startHeight;
+            targetHeight = naturalHeight;
+
+            if (!heightRaf) {
+                heightRaf = requestAnimationFrame(stepRedHeight);
+            }
+        };
+
+        skillBubbles.forEach((bubble) => {
+            bubble.addEventListener('click', () => requestAnimationFrame(scheduleRedHeight));
+            bubble.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    requestAnimationFrame(scheduleRedHeight);
+                }
+            });
+        });
+    }
+    
+    if (typeof KUTE !== 'undefined' && document.querySelector('#blob1') && document.querySelector('#blob2')) {
+        const tween = KUTE.fromTo(
+            '#blob1',
+            { path: '#blob1' },
+            { path: '#blob2' },
+            { repeat: 999, duration: 3000, yoyo: true }
+        );
+        tween.start();
+    }
+
     skillBubbles.forEach((bubble) => {
         const toggleDropdown = () => {
             const willOpen = !bubble.classList.contains('is-open');
@@ -31,7 +95,7 @@
             }
         });
     });
-    
+
     if (foundLayer || (workSection && workBackdrop) || (showcase && backdrop)) {
         let scrollRaf = null;
         const PARALLAX_SPEED = 0.22;

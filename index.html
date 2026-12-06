@@ -392,13 +392,27 @@
     </section>
     <div class="spacer layer9 flip"></div>
 
-    <section class="orange">
-        <h1>Let me tell you something about me</h1>
-        <p>
-            Est voluptate modi temporibus excepturi debitis ab consequuntur, laborum maxime, necessitatibus culpa odit
-            vel sed amet animi obcaecati aliquam quisquam, laudantium perferendis enim! Ea architecto, atque soluta
-            animi mollitia dolorum!
+    <section class="orange music-spotlight">
+        <h2>Original Track &amp; Music Notes</h2>
+        <p class="music-bio">
+            I love to make us some music in my freetime, normally i do rap/hip-hop but this time around i went for something a little different just for a showcase. I am currently working on an album that i just know you'll love in due time, without further ado please enjoy Watts:
         </p>
+
+        <div class="music-controls-row">
+            <div class="audio-player-bubble">
+                <span class="track-label">Watts - by yours truly</span>
+                <audio controls preload="metadata">
+                    <source src="./Audio/Watts.mp3" type="audio/mpeg">
+                    <source src="./Audio/Watts.ogg" type="audio/ogg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <a class="download-bubble" href="./Audio/Watts.mp3" download="Watts.mp3" aria-label="Download track">
+                <span class="download-icon" aria-hidden="true">↓</span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
 
         <svg id="visual" viewBox="0 0 960 300" width="960" height="300" xmlns="http://www.w3.org/2000/svg"
             xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
@@ -413,16 +427,6 @@
                     fill="#f14343"></path>
             </g>
         </svg>
-
-        <script>
-            const tween = KUTE.fromTo(
-                '#blob1',
-                { path: '#blob1' },
-                { path: '#blob2' },
-                { repeat: 999, duration: 3000, yoyo: true }
-            )
-            tween.start()
-        </script>
     </section>
 
     <div class="parallax-showcase">
