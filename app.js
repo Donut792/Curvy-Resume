@@ -7,6 +7,62 @@
     let pointerX = -9999;
     let pointerY = -9999;
 
+    // Smooth behind-everything scroll parallax for the showcase window
+    // Unified scroll parallax across Found Me, Work History, and How I Got Here
+    const foundLayer = document.querySelector('.found-me .site-parallax-bg');
+    const workSection = document.querySelector('.work-history');
+    const workBackdrop = workSection?.querySelector('.work-parallax-backdrop');
+    const showcase = document.querySelector('.parallax-showcase');
+    const backdrop = showcase?.querySelector('.parallax-backdrop');
+
+    if (foundLayer || (workSection && workBackdrop) || (showcase && backdrop)) {
+        let scrollRaf = null;
+        const PARALLAX_SPEED = 0.22;
+
+        const updateAllParallax = () => {
+            const scrollY = window.scrollY || window.pageYOffset || 0;
+            const viewportH = window.innerHeight || document.documentElement.clientHeight;
+
+            if (foundLayer) {
+                const foundOffset = -(scrollY * PARALLAX_SPEED);
+                foundLayer.style.setProperty('--page-py', `${foundOffset.toFixed(1)}px`);
+            }
+
+            if (workSection && workBackdrop) {
+                const rect = workSection.getBoundingClientRect();
+                if (rect.bottom > 0 && rect.top < viewportH) {
+                    const progress = (rect.top + rect.height * 0.5 - viewportH * 0.5) / viewportH;
+                    const workOffset = Math.max(-140, Math.min(140, -progress * 120));
+                    workBackdrop.style.setProperty('--work-py', `${workOffset.toFixed(1)}px`);
+                }
+            }
+
+            if (showcase && backdrop) {
+                const rect = showcase.getBoundingClientRect();
+                if (rect.bottom > 0 && rect.top < viewportH) {
+                    const progress = (rect.top + rect.height * 0.5 - viewportH * 0.5) / viewportH;
+                    const showcaseOffset = Math.max(-120, Math.min(120, -progress * 110));
+                    backdrop.style.setProperty('--py', `${showcaseOffset.toFixed(1)}px`);
+                }
+            }
+
+            scrollRaf = null;
+        };
+
+        window.addEventListener(
+            'scroll',
+            () => {
+                if (!scrollRaf) {
+                    scrollRaf = requestAnimationFrame(updateAllParallax);
+                }
+            },
+            { passive: true }
+        );
+
+        window.addEventListener('resize', updateAllParallax, { passive: true });
+        updateAllParallax();
+    }
+
     const updateBubbles = () => {
         bubbles.forEach((bubble) => {
             const rect = bubble.getBoundingClientRect();
