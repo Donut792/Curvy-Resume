@@ -1,5 +1,5 @@
 (() => {
-    const bubbles = document.querySelectorAll('.job-bubble, .portrait-bubble, .skill-bubble');
+    const bubbles = document.querySelectorAll('.job-bubble, .portrait-bubble, .skill-bubble, .journey-bubble');
     if (!bubbles.length) return;
 
     const PROXIMITY_RADIUS = 140; // px outside card where border starts waking up

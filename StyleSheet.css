@@ -49,10 +49,6 @@ div {
     color: #252424;
 }
 
-.blue {
-    background: #3c31dd;
-}
-
 .red {
     background: #dd3f31;
 }
@@ -65,35 +61,45 @@ div {
     background: #0f0f10;
 }
 
+.blue {
+    background: #3c31dd;
+    padding-bottom: 140px;
+}
+
 .curve {
     position: absolute;
-    height: 225px;
+    height: 110px;
     width: 100%;
     bottom: 0;
+    left: 0;
     overflow: hidden;
+    pointer-events: none;
+}
+
+.curve::before,
+.curve::after {
+    content: '';
+    position: absolute;
+    border-radius: 100% 50%;
+    width: 58%;
+    height: 150%;
+    background-color: #252424;
+    bottom: -55%;
 }
 
 .curve::before {
-    content: '';
-    display: block;
-    position: absolute;
-    border-radius: 100% 50%;
-    width: 55%;
-    height: 100%;
-    background-color: #252424;
-    transform: translate(85%, 60%);
+    left: -4%;
+    z-index: 1;
 }
 
 .curve::after {
-    content: '';
-    display: block;
-    position: absolute;
-    border-radius: 100% 50%;
-    width: 55%;
-    height: 100%;
-    background-color: #3c31dd;
-    transform: translate(-4%, 40%);
-    z-index: -1;
+    right: -4%;
+    z-index: 1;
+}
+
+.blue > :not(.curve):not(.wave) {
+    position: relative;
+    z-index: 2;
 }
 
 .bubble::after {
@@ -189,6 +195,58 @@ div {
 .blob-motion {
     position: absolute;
     transform: translateY(-20%);
+}
+
+.found-me {
+    position: relative;
+    z-index: 3;
+    min-height: 0;
+    padding: 28px 20vw 0;
+    margin-bottom: -75px; /* pulls the wave's built-in #252424 area up behind the text */
+    gap: 8px;
+    background: transparent;
+    text-align: center;
+    pointer-events: none;
+}
+
+.found-me h1,
+.found-me p {
+    pointer-events: auto;
+}
+
+.found-me h1 {
+    margin: 0;
+    font-family: 'Fredoka', 'Prompt', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #ffffff 15%, #9bb8ff 55%, #ff8a7a 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 0 #141313) drop-shadow(0 8px 18px rgba(60, 49, 221, 0.35));
+}
+
+.found-me p {
+    margin: 0;
+    font-family: 'Fredoka', 'Prompt', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.35;
+    color: #f0f0f0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 600px) {
+    .found-me {
+        padding: 16px 16px 0;
+        margin-bottom: -38px;
+    }
+}
+
+.spacer-compact {
+    aspect-ratio: 960 / 90;
 }
 
 .work-history {
@@ -654,5 +712,245 @@ div {
     .health-track {
         width: 22px;
         height: 140px;
+    }
+}
+
+.bubble::after {
+    content: '';
+    position: absolute;
+    left: -20%;
+    width: 140%;
+    top: 175px;
+    bottom: 0;
+    border-top-left-radius: 50% 190px;
+    border-top-right-radius: 50% 190px;
+    background-color: #0f0f10;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.dev-journey {
+    z-index: 1;
+    padding-top: 36px;
+    padding-bottom: 80px;
+    overflow: hidden;
+}
+
+.dev-journey h2,
+.dev-journey .journey-intro,
+.dev-journey .journey-grid {
+    position: relative;
+    z-index: 1;
+}
+
+.dev-journey h2 {
+    font-size: 2.3rem;
+    margin: 0 0 12px 0;
+    text-align: center;
+}
+
+.journey-intro {
+    max-width: 720px;
+    margin: 0 0 64px 0;
+    text-align: center;
+    line-height: 1.55;
+    color: #d6d6d6;
+}
+
+@media (max-width: 600px) {
+    .bubble::after {
+        left: -30%;
+        width: 160%;
+        top: 185px;
+        border-top-left-radius: 50% 55px;
+        border-top-right-radius: 50% 55px;
+    }
+
+    .journey-intro {
+        margin-bottom: 52px;
+    }
+
+    .journey-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+    width: 100%;
+    max-width: 960px;
+}
+
+.journey-bubble {
+    --mx: 50%;
+    --my: 50%;
+    --glow-opacity: 0;
+    position: relative;
+    padding: 24px 28px;
+    border-radius: 26px;
+    overflow: hidden;
+    background-color: rgba(20, 20, 24, 0.72);
+    border: 2px solid #3c31dd;
+
+    background-image:
+        radial-gradient(
+            240px circle at var(--mx) var(--my),
+            rgba(110, 102, 255, calc(0.32 * var(--glow-opacity))),
+            rgba(60, 49, 221, 0) 70%
+        ),
+        radial-gradient(
+            ellipse at center,
+            rgba(60, 49, 221, 0) 35%,
+            rgba(60, 49, 221, 0.16) 75%,
+            rgba(60, 49, 221, 0.36) 100%
+        );
+
+    box-shadow:
+        inset 0 0 24px rgba(60, 49, 221, 0.35),
+        0 10px 26px rgba(0, 0, 0, 0.45);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.journey-bubble::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    pointer-events: none;
+
+    background: radial-gradient(
+        180px circle at var(--mx) var(--my),
+        #9bb8ff,
+        #3c31dd 45%,
+        transparent 75%
+    );
+
+    opacity: var(--glow-opacity);
+    transition: opacity 0.15s ease;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
+
+.journey-bubble:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        inset 0 0 32px rgba(60, 49, 221, 0.52),
+        0 14px 30px rgba(60, 49, 221, 0.25);
+}
+
+.journey-tag,
+.journey-bubble h3,
+.journey-bubble p {
+    position: relative;
+    z-index: 1;
+}
+
+.journey-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #9bb8ff;
+    margin-bottom: 6px;
+}
+
+.journey-bubble h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(155, 184, 255, 0.25);
+}
+
+.journey-bubble p {
+    margin: 0;
+    line-height: 1.55;
+    font-size: 0.95rem;
+    color: #e4e4ec;
+}
+
+.journey-bubble code {
+    font-family: monospace;
+    font-size: 0.88em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(60, 49, 221, 0.28);
+    color: #c7d6ff;
+}
+
+@media (max-width: 600px) {
+    .journey-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.build-pillars {
+    min-height: 220px;
+    padding: 28px 20vw 32px;
+    justify-content: center;
+    gap: 18px;
+}
+
+.build-pillars h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9bb8ff;
+    text-align: center;
+}
+
+.pillars-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 960px;
+}
+
+.pillar-item {
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(155, 184, 255, 0.18);
+    border-top: 2px solid #3c31dd;
+}
+
+.pillar-item h3 {
+    margin: 0 0 6px 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.pillar-item p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: #bdbdc7;
+}
+
+@media (max-width: 760px) {
+    .build-pillars {
+        min-height: auto;
+        padding: 28px 20px;
+    }
+
+    .pillars-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 }
