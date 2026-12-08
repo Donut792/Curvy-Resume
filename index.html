@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Devon's Portfolio</title>
-    <link rel="icon" href="./Images/Portfolio.ico" sizes="any">
+    <link rel="icon" href="./Images/Icons/portfolio.ico" sizes="any">
     <link rel="stylesheet" href="./StyleSheet.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
         <h1>Welcome!</h1>
         <h2>Let me tell you something about me</h2>
         <p>
-            I am a Game, Web, and app developer and music artist
+            I am a Game, Web, and app developer, future CEO and a music artist
         </p>
         <div class="portrait-bubble">
             <img src="./Images/me.jpg" alt="Self Portrait">
@@ -44,30 +44,9 @@
     
     <!-- <div class="spacer layer3"></div> -->
   <div class="spacer layer8 flip"></div>
-
     <section class="red">
         <h2>Skills &amp; Experience</h2>
-
         <div class="skill-grid">
-            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
-                <h3>Framework Security</h3>
-                <div class="skill-badges">
-                    <div class="badge-item">
-                        <img class="badge-icon" src="./Images/Icons/shield.svg" alt="Auth & Validation">
-                        <span class="badge-label">Auth</span>
-                    </div>
-                    <div class="badge-item">
-                        <img class="badge-icon" src="./Images/Icons/lock.svg" alt="API Guards">
-                        <span class="badge-label">Guards</span>
-                    </div>
-                </div>
-                <div class="skill-collapse">
-                    <div class="skill-collapse-inner">
-                        <p>My strongest technical area—locking down endpoints, validating inputs server-side, preventing exploits, and structuring safe permission boundaries.</p>
-                    </div>
-                </div>
-            </div>
-
             <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
                 <h3>Godot Game Dev</h3>
                 <div class="skill-badges">
@@ -87,6 +66,10 @@
                 <div class="skill-collapse">
                     <div class="skill-collapse-inner">
                         <p>Building 3D action RPGs and multiplayer prototypes in Godot with custom shaders, UI systems, and backend integration.</p>
+                        <ul>
+                            <li>Developing <strong>Sap That Awakens Yggdrasil (S.T.A.Y)</strong> across two distinct game projects with custom shaders and gameplay mechanics.</li>
+                            <li>Connecting Godot clients to Python and Supabase backends for persistent player state and multiplayer prototypes.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -102,10 +85,38 @@
                         <img class="badge-icon" src="./Images/Icons/luau.ico" alt="Luau">
                         <span class="badge-label">Luau</span>
                     </div>
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/trello.ico" alt="Luau">
+                        <span class="badge-label">Trello</span>
+                    </div>
                 </div>
                 <div class="skill-collapse">
                     <div class="skill-collapse-inner">
-                        <p>Years of Roblox game creation covering gameplay systems, server-authoritative logic, and interactive mechanics.</p>
+                        <p>10.5 Years of Roblox game creation covering gameplay systems, server-authoritative logic, and interactive mechanics.</p>
+                        <ul>
+                            <li>Engineered server-authoritative gameplay and monetization systems, generating <strong>$2,128 USD</strong> in gross DevEx payouts ($1,064 personal share).</li>
+                            <li>Identified a critical Studio-test UI bypass that throttled Developer Product conversion during a peak player surge.</li>
+                            <li>Instituted a Trello-tracked release pipeline paired with strict pre-deployment Git verification and release checklists to prevent unpushed hotfixes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
+                <h3>Framework Security</h3>
+                <div class="skill-badges">
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/auth.ico" alt="Auth & Validation">
+                        <span class="badge-label">Auth</span>
+                    </div>
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/shield.ico" alt="API Guards">
+                        <span class="badge-label">Guards</span>
+                    </div>
+                </div>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>My strongest technical area. locking down endpoints, validating inputs server-side, preventing exploits, and structuring safe permission boundaries.</p>
                     </div>
                 </div>
             </div>
@@ -184,7 +195,7 @@
             </div>
 
             <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
-                <h3>Desktop Apps (pywebview)</h3>
+                <h3>Desktop Apps ( pywebview + pyqt6 )</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
                         <img class="badge-icon" src="./Images/Icons/python.ico" alt="Python">
@@ -210,15 +221,15 @@
                 <h3>Music Production, Mixing &amp; Writing</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
-                        <img class="badge-icon" src="./Images/Icons/mic.svg" alt="Writing">
+                        <img class="badge-icon" src="./Images/Icons/writing.ico" alt="Writing">
                         <span class="badge-label">Writing</span>
                     </div>
                     <div class="badge-item">
-                        <img class="badge-icon" src="./Images/Icons/beat.svg" alt="Producing">
+                        <img class="badge-icon" src="./Images/Icons/mic.ico" alt="Producing">
                         <span class="badge-label">Producing</span>
                     </div>
                     <div class="badge-item">
-                        <img class="badge-icon" src="./Images/Icons/sliders.svg" alt="Mixing">
+                        <img class="badge-icon" src="./Images/Icons/mixer.ico" alt="Mixing">
                         <span class="badge-label">Mixing</span>
                     </div>
                 </div>
@@ -243,7 +254,7 @@
                 </div>
                 <div class="skill-collapse">
                     <div class="skill-collapse-inner">
-                        <p>Experimented with Unreal and Unity back in 2019—getting VR working manually before ready-made starter templates existed.</p>
+                        <p>Experimented with Unreal and Unity back in 2019 creating a VR Look and Movement controller syncronously on both engines before ready made starter templates existed.</p>
                     </div>
                 </div>
             </div>
@@ -252,7 +263,7 @@
                 <h3>3D Printing &amp; Blender</h3>
                 <div class="skill-badges">
                     <div class="badge-item">
-                        <img class="badge-icon" src="./Images/Icons/printer3d.svg" alt="3D Printing">
+                        <img class="badge-icon" src="./Images/Icons/3dprinting.ico" alt="3D Printing">
                         <span class="badge-label">3D Print</span>
                     </div>
                     <div class="badge-item">
@@ -262,15 +273,117 @@
                 </div>
                 <div class="skill-collapse">
                     <div class="skill-collapse-inner">
-                        <p>Hands-on 3D printing workflows and actively picking up Blender this week for modeling and asset work.</p>
+                        <p>Hands-on 3D printing workflows and actively picking up Blender for modeling and asset work.</p>
                     </div>
                 </div>
             </div>
+
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
+                <h3>Basic Image Editing</h3>
+                <div class="skill-badges">
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/paintdotnet.ico" alt="Paintdotnet">
+                        <span class="badge-label">Paintdotnet</span>
+                    </div>
+                </div>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>I've made some of my own game assets, and some fixed some underscaled wallpapers and made my old csgo team profile pics and banners to use on steam</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
+                <h3>Systems &amp; OS Deployment</h3>
+                <div class="skill-badges">
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/windows.ico" alt="Windows">
+                        <span class="badge-label">Windows</span>
+                    </div>
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/linux.ico" alt="Linux">
+                        <span class="badge-label">Linux</span>
+                    </div>
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/android.ico" alt="Android">
+                        <span class="badge-label">Android</span>
+                    </div>
+                </div>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Hands-on OS deployment, device flashing, and low-level filesystem management across desktop and mobile hardware.</p>
+                        <ul>
+                            <li>Deployed clean Windows (12+ installs across 4 machines) and Linux environments (3 machines), handling partitioning, driver setup, and boot configuration.</li>
+                            <li>Rooted and flashed custom ROMs/recoveries onto Samsung Android devices using Odin with zero bricks.</li>
+                            <li>Deep filesystem navigation across Windows, Linux, and Android directory trees for mod staging, prefix mapping, and manual troubleshooting.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
+                <h3>PC Hardware &amp; Builds</h3>
+                <div class="skill-badges">
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/cpu.ico" alt="CPU & Motherboard">
+                        <span class="badge-label">CPU / Board</span>
+                    </div>
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/gpu.ico" alt="GPU & Power">
+                        <span class="badge-label">GPU / PSU</span>
+                    </div>
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/ssd.ico" alt="Storage & Cooling">
+                        <span class="badge-label">Storage / Thermals</span>
+                    </div>
+                </div>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Hands-on PC building, component compatibility, thermal and power budgeting, and hardware troubleshooting.</p>
+                        <ul>
+                            <li>Assembled custom desktop builds from components, matching CPUs, motherboards, GPUs, memory, storage, and power supplies for clean airflow and stability.</li>
+                            <li>Diagnosed hardware bottlenecks, thermal behavior, and peripheral/power constraints across desktop and portable setups.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-bubble" role="button" tabindex="0" aria-expanded="false">
+                <h3>Still Learning...</h3>
+                <div class="skill-badges">
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/blender.ico" alt="Paintdotnet">
+                        <span class="badge-label">Blender</span>
+                    </div>
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/rust.ico" alt="Paintdotnet">
+                        <span class="badge-label">Rust</span>
+                    </div>
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/sql.ico" alt="Paintdotnet">
+                        <span class="badge-label">SQL</span>
+                    </div>
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/c.ico" alt="Paintdotnet">
+                        <span class="badge-label">C C++ C#</span>
+                    </div>
+                    <div class="badge-item">
+                        <img class="badge-icon" src="./Images/Icons/postgres.ico" alt="Paintdotnet">
+                        <span class="badge-label">Postgres</span>
+                    </div>
+                </div>
+                <div class="skill-collapse">
+                    <div class="skill-collapse-inner">
+                        <p>Every one of these i know under 10% so i didnt include them below</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <h3 class="bars-heading">Language &amp; Tool Levels (0–100)</h3>
+        <h3 class="bars-heading">Language &amp; Tool Levels ( 0 - 100 )</h3>
         <div class="health-graph" aria-label="Language proficiency health bars">
-            <div class="health-bar-col" data-level="100" style="--bar-color: #38bdf8; --bar-glow: rgba(56, 189, 248, 0.45);">
+            <div class="health-bar-col" data-level="100" style="--bar-color: #ffd700; --bar-glow: rgba(56, 189, 248, 0.45);">
                 <span class="health-value">100</span>
                 <div class="health-track"><div class="health-fill"></div></div>
                 <span class="health-label">Security</span>
@@ -280,12 +393,6 @@
                 <span class="health-value">65</span>
                 <div class="health-track"><div class="health-fill"></div></div>
                 <span class="health-label">Python</span>
-            </div>
-
-            <div class="health-bar-col" data-level="40" style="--bar-color: #f7df1e; --bar-glow: rgba(247, 223, 30, 0.4);">
-                <span class="health-value">40</span>
-                <div class="health-track"><div class="health-fill"></div></div>
-                <span class="health-label">JavaScript</span>
             </div>
 
             <div class="health-bar-col" data-level="32" style="--bar-color: #478cbf; --bar-glow: rgba(71, 140, 191, 0.45);">
@@ -300,22 +407,16 @@
                 <span class="health-label">HTML/CSS</span>
             </div>
 
-            <div class="health-bar-col" data-level="5" style="--bar-color: #336791; --bar-glow: rgba(51, 103, 145, 0.5);">
-                <span class="health-value">5</span>
+            <div class="health-bar-col" data-level="40" style="--bar-color: #f7df1e; --bar-glow: rgba(247, 223, 30, 0.4);">
+                <span class="health-value">40</span>
                 <div class="health-track"><div class="health-fill"></div></div>
-                <span class="health-label">SQL</span>
+                <span class="health-label">JavaScript</span>
             </div>
 
             <div class="health-bar-col" data-level="92" style="--bar-color: #00a2ff; --bar-glow: rgba(0, 162, 255, 0.45);">
                 <span class="health-value">92</span>
                 <div class="health-track"><div class="health-fill"></div></div>
                 <span class="health-label">Luau</span>
-            </div>
-
-            <div class="health-bar-col" data-level="3" style="--bar-color: #ea7600; --bar-glow: rgba(234, 118, 0, 0.45);">
-                <span class="health-value">3</span>
-                <div class="health-track"><div class="health-fill"></div></div>
-                <span class="health-label">Blender</span>
             </div>
         </div>
     </section>
@@ -328,65 +429,111 @@
         <div class="job-grid">
             <div class="job-bubble">
                 <h3>Stagehand for Cole Entertainment Services</h3>
-                <p>I am a contractor for Cole as a Stagehand, i have done a bit of everything except Up-rigging</p>
+                <p>Contract event technician handling live production setup, tear-down, and venue operations.</p>
+                <ul>
+                    <li>Executed staging, lighting, audio, and rigging ground support across live productions (all areas excluding up-rigging).</li>
+                    <li>Adapted quickly to tight load-in/load-out schedules and fast-changing live show requirements.</li>
+                </ul>
             </div>
 
             <div class="job-bubble">
                 <h3>Walmart</h3>
-                <p>I have worked for big wally 3 different times : Janitoral, Seasonal/Lawn and Garden Cashier and Cart Pusher Work</p>
+                <p>Multi-department retail associate across three separate tenures supporting store operations and customer flow.</p>
+                <ul>
+                    <li>Managed front-end checkout lanes and assisted customers in Seasonal and Lawn &amp; Garden departments.</li>
+                    <li>Maintained store cleanliness, safety standards, and exterior cart recovery across high-traffic shifts.</li>
+                </ul>
             </div>
 
             <div class="job-bubble">
                 <h3>Family Dollar</h3>
-                <p>Cashier 3 different times</p>
+                <p>Returning front-end cashier and store associate across three separate tenures.</p>
+                <ul>
+                    <li>Operated point-of-sale registers accurately while delivering fast, reliable customer service.</li>
+                    <li>Assisted with floor stocking, inventory organization, and daily opening/closing store routines.</li>
+                </ul>
             </div>
 
             <div class="job-bubble">
                 <h3>Marco's Pizza</h3>
-                <p>Driver and Internal Worker, From here i have learned how to make pizza fully from scratch. From garden to table or Seed to Sale</p>
+                <p>Delivery driver and internal kitchen team member trained in scratch-made food preparation.</p>
+                <ul>
+                    <li>Prepared dough, sauces, and fresh orders completely from scratch following strict quality standards.</li>
+                    <li>Managed timely local deliveries and route coordination while supporting peak-hour kitchen operations.</li>
+                </ul>
             </div>
 
             <div class="job-bubble">
                 <h3>Sonic</h3>
-                <p>Cook, Ran kitchen like a boss and did any extra external work like powerwashing the parking lot and assembling store fixtures</p>
+                <p>Line cook and facilities support handling high-volume kitchen operations and exterior upkeep.</p>
+                <ul>
+                    <li>Led kitchen station prep and order execution during rush periods to keep ticket times fast and accurate.</li>
+                    <li>Handled extra facility maintenance including parking lot powerwashing and assembling new store fixtures.</li>
+                </ul>
             </div>
 
             <div class="job-bubble">
                 <h3>Arby's</h3>
-                <p>My very first job when i was 16, didn't do anything crazy just food prep</p>
+                <p>First food-service role at age 16 focused on kitchen prep and foundational teamwork.</p>
+                <ul>
+                    <li>Prepared ingredients and supported kitchen stations in a fast-paced quick-service environment.</li>
+                    <li>Built early workplace reliability, food-safety habits, and shift discipline.</li>
+                </ul>
+            </div>
+
+
+            <div class="job-bubble">
+                <h3>Stephen's Sod Farm</h3>
+                <p>Agricultural operations and front-office role combining customer billing with hands-on field harvest.</p>
+                <ul>
+                    <li>Managed customer transactions and invoicing using QuickBooks.</li>
+                    <li>Loaded and stacked sod onto pallets from a moving tractor during active field harvests.</li>
+                </ul>
             </div>
         </div>
 
-        <h3 class="bars-heading bars-heading--work">Role &amp; Ops Experience (0–100)</h3>
+        <h3 class="bars-heading bars-heading--work">Role &amp; Ops Experience ( 0 - 100 )</h3>
         <div class="health-graph health-graph--work" aria-label="Work history health bars">
-            <div class="health-bar-col" data-level="90" style="--bar-color: #ff5a46; --bar-glow: rgba(255, 90, 70, 0.45);">
+            <div class="health-bar-col" data-level="90" style="--bar-color: #7c17c0; --bar-glow: rgba(255, 90, 70, 0.45);">
                 <span class="health-value">90</span>
                 <div class="health-track"><div class="health-fill"></div></div>
-                <span class="health-label">Stagehand</span>
+                <span class="health-label">Live Production</span>
             </div>
 
             <div class="health-bar-col" data-level="95" style="--bar-color: #ffb347; --bar-glow: rgba(255, 179, 71, 0.45);">
                 <span class="health-value">95</span>
                 <div class="health-track"><div class="health-fill"></div></div>
-                <span class="health-label">Kitchen/Prep</span>
+                <span class="health-label">Team & Shift Ops</span>
             </div>
 
             <div class="health-bar-col" data-level="100" style="--bar-color: #ff7b54; --bar-glow: rgba(255, 123, 84, 0.45);">
                 <span class="health-value">100</span>
                 <div class="health-track"><div class="health-fill"></div></div>
-                <span class="health-label">Retail/Carts</span>
+                <span class="health-label">Customer Service</span>
             </div>
 
             <div class="health-bar-col" data-level="86" style="--bar-color: #f94144; --bar-glow: rgba(249, 65, 68, 0.45);">
                 <span class="health-value">86</span>
                 <div class="health-track"><div class="health-fill"></div></div>
-                <span class="health-label">Pizza/Drive</span>
+                <span class="health-label">Routing & Logistics</span>
             </div>
 
-            <div class="health-bar-col" data-level="75" style="--bar-color: #f8961e; --bar-glow: rgba(248, 150, 30, 0.45);">
-                <span class="health-value">75</span>
+            <div class="health-bar-col" data-level="93" style="--bar-color: #f8961e; --bar-glow: rgba(248, 150, 30, 0.45);">
+                <span class="health-value">93</span>
                 <div class="health-track"><div class="health-fill"></div></div>
-                <span class="health-label">Facilities</span>
+                <span class="health-label">Maintenance & Assembly</span>
+            </div>
+
+            <div class="health-bar-col" data-level="100" style="--bar-color: #51f81e; --bar-glow: rgba(248, 150, 30, 0.45);">
+                <span class="health-value">100</span>
+                <div class="health-track"><div class="health-fill"></div></div>
+                <span class="health-label">Stock & Inventory</span>
+            </div>
+
+            <div class="health-bar-col" data-level="100" style="--bar-color: #1e51f8; --bar-glow: rgba(248, 150, 30, 0.45);">
+                <span class="health-value">100</span>
+                <div class="health-track"><div class="health-fill"></div></div>
+                <span class="health-label">Point of Sale</span>
             </div>
         </div>
     </section>
@@ -395,7 +542,7 @@
     <section class="orange music-spotlight">
         <h2>Original Track &amp; Music Notes</h2>
         <p class="music-bio">
-            I love to make us some music in my freetime, normally i do rap/hip-hop but this time around i went for something a little different just for a showcase. I am currently working on an album that i just know you'll love in due time, without further ado please enjoy Watts:
+            I love to make us some music in my freetime, I went for something a little different just for a showcase. I am currently working on an album that i just know you'll love in due time, without further ado please enjoy : Watts :
         </p>
 
         <div class="music-controls-row">
@@ -436,7 +583,7 @@
         <section class="bubble dev-journey">
             <h2>How I Got Here</h2>
             <p class="journey-intro">
-                No college, 100% self-taught—from sneaking Flash games past school filters on a USB stick to building server-authoritative frameworks and production apps.
+                No college, 100% self-taught—from sneaking Flash games past school network admins on a USB stick to building server-authoritative frameworks and production apps.
             </p>
 
             <div class="journey-grid">
@@ -444,7 +591,7 @@
                     <span class="journey-tag">Age 14 • Where It Started</span>
                     <h3>USB Arcade &amp; First HTML Site</h3>
                     <p>
-                        Finished classwork early in ISS and taught myself HTML to build a clean, lightweight <code>.swf</code> game site. Grabbed game files before sites got blocked and passed the site around the whole school on a USB stick so everyone could play.
+                        Finished classwork early and was in ISS a lot and taught myself HTML from <a href="https://www.w3schools.com">W3 Schools</a> to build a clean, lightweight <code>.swf</code> game site. Grabbed game files before sites got blocked and passed the site around the whole school on a USB stick so everyone could play.
                     </p>
                 </div>
 
@@ -452,7 +599,7 @@
                     <span class="journey-tag">School EAST • Dual-Engine VR</span>
                     <h3>3D Printing &amp; Early Unreal + Unity VR</h3>
                     <p>
-                        Moved into 3D printing and VR development through EAST—learning Unreal and Unity side-by-side at the same time to build matching VR look and movement controllers from scratch before starter templates existed.
+                        Moved into 3D printing and VR development through EAST learning Unreal and Unity side by side at the same time to build matching VR look and movement controllers from scratch before starter templates existed.
                     </p>
                 </div>
 
@@ -460,7 +607,7 @@
                     <span class="journey-tag">2012–Present • 10.5 Years</span>
                     <h3>Apocalypse Rising, WalkSpeed &amp; Knit</h3>
                     <p>
-                        Found <em>Apocalypse Rising</em> as a guest in 2012 and created my account on February 12, 2013. Seeing exploit scripts modify <code>Player.Character.WalkSpeed</code> sparked my obsession with how client-server security actually works—growing into full multi-genre playable frameworks built with Knit.
+                        Found <em>Apocalypse Rising</em> as a guest in 2012 and created my account on February 12, 2013. months later down the line seeing exploit scripts modify <code>Player.Character.WalkSpeed</code> sparked my obsession with how client-server security actually works growing into full multi-genre playable frameworks built with Knit, big thank you and shoutout to sleitnick for creating Aero/Knit and to boatbomber for making so many useful and awesome open source projects. If it wasnt for wanting to run exploit scripts using JJsploit and other shady script injectors i would have never began my career
                     </p>
                 </div>
 
@@ -468,11 +615,11 @@
                     <span class="journey-tag">Right Now • Godot, FastAPI &amp; Blender</span>
                     <h3>Production Apps, Sap That Awakens Yggdrasil &amp; 3D Modeling</h3>
                     <p>
-                        Building cross-platform apps and games in Godot—including a workforce &amp; dispatch app backed by FastAPI alongside a web version for Cole Entertainment Services, developing <strong>Sap That Awakens Yggdrasil (S.T.A.Y)</strong> across two separate games, and diving into Blender this week.
+                        Building cross-platform apps and games in Godot including a workforce &amp; dispatch app backed by FastAPI alongside a web version for Cole Entertainment Services, developing <strong>Sap That Awakens Yggdrasil (S.T.A.Y) [ Currently an item editor that will expand to be more like G.E.C.K from fallout ]</strong> across two separate games, and diving into Blender to make models and textures, might get into Gimp but my first 2 games wont be using pbr textures or skinned meshes.
                     </p>
                     <div class="journey-video-slot">
-                        <video controls preload="metadata" playsinline poster="./Images/stay-placeholder-poster.jpg">
-                            <source src="./Videos/stay-preview-placeholder.mp4" type="video/mp4">
+                        <video controls preload="metadata" playsinline poster="./Images/stayplaceholder.jpg">
+                            <source src="./Videos/staypreview.mp4" type="video/mp4">
                             Your browser does not support HTML5 video.
                         </video>
                     </div>
@@ -500,6 +647,8 @@
                 <p>Tight performance loops, rapid prototyping, and constantly adding new tools to the stack.</p>
             </div>
         </div>
+
+        <h1>Remember. Life's what you make it... just like the beginning of Mean Streets</h1>
     </section>
 
     <section class="contact">
