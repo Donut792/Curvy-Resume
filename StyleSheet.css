@@ -4,23 +4,10 @@ body {
     max-width: 100%;
 }
 
-@media (max-width: 600px) {
-    section,
-    .contact {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-    .job-bubble {
-        padding: 18px 20px;
-        border-radius: 22px;
-    }
-
-    .contact {
-        flex-direction: column;
-        gap: 6px;
-        text-align: center;
-    }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
@@ -1287,5 +1274,24 @@ div {
     .download-bubble {
         width: 100%;
         box-sizing: border-box;
+    }
+}
+
+@media (max-width: 600px) {
+    section,
+    .contact {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .job-bubble {
+        padding: 18px 20px;
+        border-radius: 22px;
+    }
+
+    .contact {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
     }
 }
