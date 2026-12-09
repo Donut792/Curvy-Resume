@@ -18,6 +18,42 @@
     const skillBubbles = document.querySelectorAll('.skill-bubble');
     const redSection = document.querySelector('section.red');
     const skillGrid = redSection?.querySelector('.skill-grid');
+    // Auto-scrolling single-item carousel inside .portrait-bubble (3s hold, 0.5s slide)
+    const portraitBubble = document.querySelector('.portrait-bubble');
+    const portraitTrack = portraitBubble?.querySelector('.portrait-track');
+    const portraitSlides = portraitTrack ? Array.from(portraitTrack.querySelectorAll('img')) : [];
+
+    if (portraitBubble && portraitTrack && portraitSlides.length > 1) {
+        let slideIndex = 0;
+        let carouselTimer = null;
+        const HOLD_MS = 3000;
+
+        const goToSlide = (nextIndex) => {
+            slideIndex = ((nextIndex % portraitSlides.length) + portraitSlides.length) % portraitSlides.length;
+            portraitTrack.style.transform = `translate3d(-${slideIndex * 100}%, 0, 0)`;
+        };
+
+        const scheduleNextSlide = () => {
+            clearTimeout(carouselTimer);
+            carouselTimer = setTimeout(() => {
+                goToSlide(slideIndex + 1);
+                scheduleNextSlide();
+            }, HOLD_MS);
+        };
+
+        portraitBubble.addEventListener('pointerenter', () => clearTimeout(carouselTimer));
+        portraitBubble.addEventListener('pointerleave', scheduleNextSlide);
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                clearTimeout(carouselTimer);
+            } else {
+                scheduleNextSlide();
+            }
+        });
+
+        scheduleNextSlide();
+    }
 
     if (redSection && skillGrid && skillBubbles.length) {
         let heightRaf = null;
@@ -44,7 +80,7 @@
             heightRaf = requestAnimationFrame(stepRedHeight);
         };
 
-        const scheduleRedHeight = () => {
+            const scheduleRedHeight = () => {
             const startHeight = currentHeight ?? redSection.getBoundingClientRect().height;
             // Temporarily clear minHeight to read true natural layout height after state toggle
             const prevMin = redSection.style.minHeight;
